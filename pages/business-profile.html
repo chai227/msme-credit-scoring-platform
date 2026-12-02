@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Profile | MSME Credit Scoring Platform</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="appSidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="header-title-wrap">
+                        <p class="breadcrumb">Dashboard / Business Profile</p>
+                        <h1>Business Profile</h1>
+                        <p class="header-subtitle">Manage your registered MSME entity details in Firestore</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <a href="notifications.html" class="header-bell" aria-label="Notifications">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="bell-dot" id="headerBellDot"></span>
+                    </a>
+                    <div class="user-profile">
+                        <div class="profile-circle" id="headerUserAvatar">M</div>
+                        <div class="user-profile-meta">
+                            <strong id="headerUserName">Loading...</strong>
+                            <span id="headerUserRole">msme</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="form-alert" id="profileAlert" role="alert"></div>
+
+            <!-- PROFILE COMPLETION -->
+            <section class="dashboard-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="panel-eyebrow">PROFILE STATUS</p>
+                        <h2>Profile Completion</h2>
+                    </div>
+                    <strong id="completionPct" style="font-size:18px;color:#123b70;">0%</strong>
+                </div>
+
+                <div class="profile-progress">
+                    <div id="completionBar"></div>
+                </div>
+                <p class="profile-note" id="completionNote">
+                    Complete all business details below before submitting a credit assessment.
+                </p>
+            </section>
+
+            <!-- BUSINESS FORM -->
+            <section class="dashboard-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="panel-eyebrow">ENTITY DETAILS</p>
+                        <h2>MSME Registration &amp; Contact Information</h2>
+                    </div>
+                    <a href="credit-assessment.html" class="btn btn-outline btn-sm">Go to Credit Assessment →</a>
+                </div>
+
+                <div id="profileLoading" class="loading-state">
+                    <span class="spinner"></span>
+                    <span>Loading saved business profile...</span>
+                </div>
+
+                <form id="businessForm" class="hidden" novalidate>
+                    <div class="profile-form-grid">
+                        <div class="form-group">
+                            <label for="businessName">Business Name <span class="required-star">*</span></label>
+                            <input type="text" id="businessName" placeholder="e.g., Apex Precision Components Pvt Ltd" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ownerName">Owner / Proprietor Name <span class="required-star">*</span></label>
+                            <input type="text" id="ownerName" placeholder="Full legal name of owner" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registrationNumber">Business Registration / Udyam Number <span class="required-star">*</span></label>
+                            <input type="text" id="registrationNumber" placeholder="e.g., UDYAM-KA-01-0012345" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="businessType">Business Type <span class="required-star">*</span></label>
+                            <select id="businessType" required>
+                                <option value="">Select business type</option>
+                                <option value="manufacturing">Manufacturing</option>
+                                <option value="services">Services</option>
+                                <option value="retail">Retail</option>
+                                <option value="trading">Trading / Wholesale</option>
+                                <option value="agriculture">Agriculture &amp; Allied</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="industry">Industry Sector <span class="required-star">*</span></label>
+                            <select id="industry" required>
+                                <option value="">Select industry</option>
+                                <option value="Manufacturing">Manufacturing</option>
+                                <option value="Textiles">Textiles</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Retail">Retail</option>
+                                <option value="Services">Services</option>
+                                <option value="Trading">Trading</option>
+                                <option value="IT & Software">IT &amp; Software</option>
+                                <option value="Agriculture">Agriculture</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="establishmentYear">Establishment Year <span class="required-star">*</span></label>
+                            <input type="number" id="establishmentYear" min="1900" max="2026" placeholder="e.g., 2018" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="employeeCount">Number of Employees <span class="required-star">*</span></label>
+                            <input type="number" id="employeeCount" min="1" placeholder="e.g., 25" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Business Address <span class="required-star">*</span></label>
+                            <input type="text" id="address" placeholder="Street, industrial estate, landmark" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">City <span class="required-star">*</span></label>
+                            <input type="text" id="city" placeholder="e.g., Bengaluru" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="state">State <span class="required-star">*</span></label>
+                            <input type="text" id="state" placeholder="e.g., Karnataka" required>
+                        </div>
+                    </div>
+
+                    <div class="profile-section-title">
+                        <p>Contact Details</p>
+                    </div>
+
+                    <div class="profile-form-grid">
+                        <div class="form-group">
+                            <label for="phone">Contact Phone <span class="required-star">*</span></label>
+                            <input type="tel" id="phone" placeholder="+91 9876543210" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="businessEmail">Business Email <span class="required-star">*</span></label>
+                            <input type="email" id="businessEmail" placeholder="finance@yourbusiness.com" required>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button type="submit" class="btn btn-primary" id="saveProfileBtn">
+                            Save Business Profile
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <footer class="page-footer">
+                <p>MSME Credit Scoring Platform</p>
+                <p>Business data is stored securely in Firestore and associated with your authenticated account.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module" src="../js/business-profile.js"></script>
+</body>
+</html>

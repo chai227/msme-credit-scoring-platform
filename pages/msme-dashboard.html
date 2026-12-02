@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSME Dashboard | MSME Credit Scoring Platform</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="appSidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="header-title-wrap">
+                        <p class="breadcrumb">Home / Dashboard</p>
+                        <h1>Dashboard</h1>
+                        <p class="header-subtitle" id="welcomeText">Loading your workspace...</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <a href="notifications.html" class="header-bell" aria-label="Notifications">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="bell-dot" id="headerBellDot"></span>
+                    </a>
+                    <div class="user-profile">
+                        <div class="profile-circle" id="headerUserAvatar">M</div>
+                        <div class="user-profile-meta">
+                            <strong id="headerUserName">Loading...</strong>
+                            <span id="headerUserRole">msme</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="form-alert" id="dashboardAlert" role="alert"></div>
+
+            <div id="dashboardLoading" class="loading-state">
+                <span class="spinner"></span>
+                <span>Loading your real-time credit dashboard...</span>
+            </div>
+
+            <!-- Empty State when user has not completed an assessment -->
+            <section id="dashboardEmptyState" class="empty-state hidden">
+                <h3>No credit assessment available yet.</h3>
+                <p>
+                    Complete your business profile and submit your first financial assessment to
+                    calculate your explainable 300–900 credit score, ML default-risk prediction, and personalized recommendations.
+                </p>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                    <a href="credit-assessment.html" class="btn btn-primary">Complete First Assessment</a>
+                    <a href="business-profile.html" class="btn btn-secondary">Update Business Profile</a>
+                </div>
+            </section>
+
+            <!-- Dynamic Content -->
+            <div id="dashboardContent" class="hidden">
+                <!-- KPI CARDS -->
+                <section class="dashboard-cards">
+                    <div class="dashboard-card">
+                        <p class="card-label">Latest Credit Score</p>
+                        <h2 id="kpiScore">—</h2>
+                        <span class="card-meta neutral" id="kpiScoreDelta">300–900 Demo Scale</span>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <p class="card-label">Risk Category</p>
+                        <h2 id="kpiRisk">—</h2>
+                        <span class="card-meta neutral" id="kpiAssessmentDate">Latest assessment</span>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <p class="card-label">ML Default Probability</p>
+                        <h2 id="kpiMlProb">—</h2>
+                        <span class="card-meta neutral" id="kpiMlLabel">Separate ML model</span>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <p class="card-label">Completed Assessments</p>
+                        <h2 id="kpiCount">0</h2>
+                        <span class="card-meta neutral" id="kpiBusinessStatus">Profile status</span>
+                    </div>
+                </section>
+
+                <!-- SCORE + QUICK ACTIONS -->
+                <section class="dashboard-grid">
+                    <div class="dashboard-panel">
+                        <div class="panel-header">
+                            <div>
+                                <p class="panel-eyebrow">EXPLAINABLE CREDIT SCORE</p>
+                                <h2><span id="panelScoreValue" style="font-size:22px;color:#172033;font-weight:700;">—</span> <span>/ 900</span></h2>
+                            </div>
+                            <span class="badge badge-neutral" id="panelRiskBadge">—</span>
+                        </div>
+
+                        <div class="score-circle" id="dashboardScoreCircle">
+                            <div>
+                                <strong id="circleScore">—</strong>
+                                <span>/ 900</span>
+                            </div>
+                        </div>
+
+                        <p class="score-description" id="panelScoreSummary"></p>
+
+                        <div class="center-action">
+                            <a href="credit-score.html" class="dashboard-button">View Detailed Breakdown</a>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-panel">
+                        <div class="panel-header">
+                            <div>
+                                <p class="panel-eyebrow">QUICK ACTIONS</p>
+                                <h2>Manage Your Credit</h2>
+                            </div>
+                        </div>
+
+                        <div class="quick-actions">
+                            <a href="credit-assessment.html" class="action-card">
+                                <div>
+                                    <strong>New Credit Assessment</strong>
+                                    <span>Submit updated revenue, balance sheet, and cash flow data</span>
+                                </div>
+                                <span class="action-arrow">→</span>
+                            </a>
+
+                            <a href="business-profile.html" class="action-card">
+                                <div>
+                                    <strong>Business Profile</strong>
+                                    <span>Review or edit MSME registration and contact details</span>
+                                </div>
+                                <span class="action-arrow">→</span>
+                            </a>
+
+                            <a href="analytics.html" class="action-card">
+                                <div>
+                                    <strong>Financial Analytics</strong>
+                                    <span>Explore revenue, profit, debt, and score trend charts</span>
+                                </div>
+                                <span class="action-arrow">→</span>
+                            </a>
+
+                            <a href="recommendations.html" class="action-card">
+                                <div>
+                                    <strong>Actionable Recommendations</strong>
+                                    <span>View steps linked directly to your financial ratios</span>
+                                </div>
+                                <span class="action-arrow">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FINANCIAL OVERVIEW -->
+                <section class="dashboard-panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-eyebrow">FINANCIAL OVERVIEW</p>
+                            <h2>Latest Submitted Figures</h2>
+                        </div>
+                        <a href="analytics.html" class="panel-link">View Full Analytics →</a>
+                    </div>
+
+                    <div class="financial-grid">
+                        <div class="financial-metric">
+                            <span>Annual Revenue</span>
+                            <strong id="finRevenue">—</strong>
+                        </div>
+                        <div class="financial-metric">
+                            <span>Net Profit</span>
+                            <strong id="finProfit">—</strong>
+                        </div>
+                        <div class="financial-metric">
+                            <span>Total Liabilities</span>
+                            <strong id="finLiabilities">—</strong>
+                        </div>
+                        <div class="financial-metric">
+                            <span>Operating Cash Flow</span>
+                            <strong id="finCashFlow">—</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SCORE TREND & RECENT RECOMMENDATIONS/NOTIFICATIONS -->
+                <section class="dashboard-grid">
+                    <div class="dashboard-panel">
+                        <div class="panel-header">
+                            <div>
+                                <p class="panel-eyebrow">SCORE TRAJECTORY</p>
+                                <h2>Credit Score History</h2>
+                            </div>
+                            <a href="history.html" class="panel-link">Full History →</a>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="dashboardScoreChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-panel">
+                        <div class="panel-header">
+                            <div>
+                                <p class="panel-eyebrow">TOP RECOMMENDATIONS</p>
+                                <h2>Priority Financial Actions</h2>
+                            </div>
+                            <a href="recommendations.html" class="panel-link">View All →</a>
+                        </div>
+                        <div id="dashboardRecommendationsList" class="quick-actions"></div>
+                    </div>
+                </section>
+
+                <!-- RECENT NOTIFICATIONS -->
+                <section class="dashboard-panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-eyebrow">RECENT ACTIVITY</p>
+                            <h2>Latest Notifications</h2>
+                        </div>
+                        <a href="notifications.html" class="panel-link">Manage Notifications →</a>
+                    </div>
+                    <div id="dashboardNotificationsList" class="notification-list"></div>
+                </section>
+            </div>
+
+            <footer class="page-footer">
+                <p>MSME Credit Scoring Platform · Explainable Scoring &amp; ML Risk Prototype</p>
+                <p>Rule-based scores (300–900) and ML default-risk predictions are academic demonstration outputs, not official bureau ratings.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module" src="../js/dashboard.js"></script>
+</body>
+</html>

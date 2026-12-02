@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendations | MSME Credit Scoring Platform</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="appSidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="header-title-wrap">
+                        <p class="breadcrumb">Dashboard / Recommendations</p>
+                        <h1>Financial Recommendations</h1>
+                        <p class="header-subtitle">Personalized actions directly linked to your submitted financial indicators</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <a href="notifications.html" class="header-bell" aria-label="Notifications">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="bell-dot" id="headerBellDot"></span>
+                    </a>
+                    <div class="user-profile">
+                        <div class="profile-circle" id="headerUserAvatar">M</div>
+                        <div class="user-profile-meta">
+                            <strong id="headerUserName">Loading...</strong>
+                            <span id="headerUserRole">msme</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="form-alert" id="recsAlert" role="alert"></div>
+
+            <div id="recsLoading" class="loading-state">
+                <span class="spinner"></span>
+                <span>Loading personalized recommendations...</span>
+            </div>
+
+            <section id="recsEmpty" class="empty-state hidden">
+                <h3>No recommendations available yet.</h3>
+                <p>Complete a credit assessment first so our engine can analyze your ratios and generate tailored insights.</p>
+                <a href="credit-assessment.html" class="btn btn-primary">Complete First Assessment</a>
+            </section>
+
+            <div id="recsContent" class="hidden">
+                <section class="page-intro">
+                    <div>
+                        <h2 id="recsHeading">Tailored Financial Action Plan</h2>
+                        <p id="recsMeta">Linked to your latest credit assessment indicators.</p>
+                    </div>
+                    <div class="filter-controls">
+                        <select id="priorityFilter" aria-label="Filter by priority">
+                            <option value="all">All Priorities</option>
+                            <option value="High">High Priority</option>
+                            <option value="Medium">Medium Priority</option>
+                            <option value="Low">Low Priority</option>
+                        </select>
+                        <a href="credit-assessment.html" class="btn btn-primary btn-sm">Re-assess Financials</a>
+                    </div>
+                </section>
+
+                <section class="dashboard-panel">
+                    <div id="recsList" class="tips-card"></div>
+                </section>
+            </div>
+
+            <footer class="page-footer">
+                <p>MSME Credit Scoring Platform · Recommendation Engine</p>
+                <p>Every recommendation references the exact underlying indicator value and benchmark.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module" src="../js/recommendations.js"></script>
+</body>
+</html>

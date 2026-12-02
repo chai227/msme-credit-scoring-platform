@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MSME Credit Scoring Platform</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <div class="login-page">
+        <div class="login-container">
+            <div class="login-logo">
+                <span class="logo-mark">M</span>
+                <span>MSME Credit</span>
+            </div>
+
+            <h1>Welcome Back</h1>
+            <p class="login-subtitle">
+                Sign in to access your MSME Credit Scoring Platform dashboard.
+            </p>
+
+            <div class="form-alert" id="loginAlert" role="alert"></div>
+
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required-star">*</span></label>
+                    <input type="email" id="email" placeholder="you@company.com" autocomplete="email" required>
+                    <span class="field-error" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password <span class="required-star">*</span></label>
+                    <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+                    <span class="field-error" id="passwordError"></span>
+                </div>
+
+                <div class="login-options">
+                    <label>
+                        <input type="checkbox" id="rememberMe" checked> Remember session
+                    </label>
+                    <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="login-submit" id="loginSubmitBtn">
+                    Login
+                </button>
+            </form>
+
+            <p class="register-text">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </p>
+
+            <a href="../index.html" class="back-home">← Back to Home</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import {
+            signInWithEmailAndPassword,
+            sendPasswordResetEmail,
+            setPersistence,
+            browserLocalPersistence,
+            browserSessionPersistence,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+        import { auth } from "../script.js";
+
+        const loginForm = document.getElementById("loginForm");
+        const alertBox = document.getElementById("loginAlert");
+        const submitBtn = document.getElementById("loginSubmitBtn");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const emailError = document.getElementById("emailError");
+        const passwordError = document.getElementById("passwordError");
+
+        function showAlert(message, type = "error") {
+            alertBox.textContent = message;
+            alertBox.className = `form-alert show ${type}`;
+        }
+
+        function clearErrors() {
+            alertBox.className = "form-alert";
+            emailError.textContent = "";
+            passwordError.textContent = "";
+            emailInput.classList.remove("input-invalid");
+            passwordInput.classList.remove("input-invalid");
+        }
+
+        // Redirect automatically if already authenticated
+        const unsub = onAuthStateChanged(auth, (user) => {
+            unsub();
+            if (user) {
+                const params = new URLSearchParams(window.location.search);
+                const next = params.get("next");
+                window.location.href = next && next.startsWith("/pages/") ? next : "msme-dashboard.html";
+            }
+        });
+
+        loginForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            clearErrors();
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            const remember = document.getElementById("rememberMe").checked;
+
+            let valid = true;
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                emailError.textContent = "Please enter a valid email address.";
+                emailInput.classList.add("input-invalid");
+                valid = false;
+            }
+            if (!password || password.length < 6) {
+                passwordError.textContent = "Password must be at least 6 characters.";
+                passwordInput.classList.add("input-invalid");
+                valid = false;
+            }
+            if (!valid) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Signing in...";
+
+            try {
+                await setPersistence(
+                    auth,
+                    remember ? browserLocalPersistence : browserSessionPersistence
+                );
+                await signInWithEmailAndPassword(auth, email, password);
+                showAlert("Login successful! Redirecting to dashboard...", "success");
+                const params = new URLSearchParams(window.location.search);
+                const next = params.get("next");
+                window.location.href = next && next.startsWith("/pages/") ? next : "msme-dashboard.html";
+            } catch (error) {
+                const friendly =
+                    error.code === "auth/invalid-credential" || error.code === "auth/wrong-password"
+                        ? "Invalid email or password. Please verify your credentials."
+                        : error.code === "auth/user-not-found"
+                        ? "No account found for this email address."
+                        : error.code === "auth/too-many-requests"
+                        ? "Too many login attempts. Please wait a moment or reset your password."
+                        : error.message;
+                showAlert(friendly, "error");
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Login";
+            }
+        });
+
+        document.getElementById("forgotPasswordLink").addEventListener("click", async (e) => {
+            e.preventDefault();
+            clearErrors();
+            const email = emailInput.value.trim();
+
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                emailError.textContent = "Enter your registered email above to receive a reset link.";
+                emailInput.classList.add("input-invalid");
+                emailInput.focus();
+                return;
+            }
+
+            try {
+                await sendPasswordResetEmail(auth, email);
+                showAlert(`Password reset email sent to ${email}. Check your inbox.`, "success");
+            } catch (error) {
+                showAlert("Reset failed: " + error.message, "error");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Assessment | MSME Credit Scoring Platform</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="appSidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="header-title-wrap">
+                        <p class="breadcrumb">Dashboard / Credit Assessment</p>
+                        <h1>Credit Assessment</h1>
+                        <p class="header-subtitle">Submit audited or actual financial figures to compute your credit score and ML risk prediction</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <a href="notifications.html" class="header-bell" aria-label="Notifications">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="bell-dot" id="headerBellDot"></span>
+                    </a>
+                    <div class="user-profile">
+                        <div class="profile-circle" id="headerUserAvatar">M</div>
+                        <div class="user-profile-meta">
+                            <strong id="headerUserName">Loading...</strong>
+                            <span id="headerUserRole">msme</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="form-alert" id="assessmentAlert" role="alert"></div>
+
+            <section class="dashboard-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="panel-eyebrow">FINANCIAL DATA INTAKE</p>
+                        <h2>MSME Financial &amp; Credit Information</h2>
+                    </div>
+                    <span class="badge badge-info">Required fields marked *</span>
+                </div>
+
+                <form id="creditAssessmentForm" novalidate>
+                    <!-- 1. REVENUE & PROFIT -->
+                    <div class="form-section-header" style="border-top:none;margin-top:0;padding-top:0;">
+                        <p>Section 1</p>
+                        <h3>Revenue &amp; Profitability</h3>
+                    </div>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label for="annualRevenue">Annual Revenue (₹) <span class="required-star">*</span></label>
+                            <input type="number" id="annualRevenue" min="0" step="1" placeholder="e.g., 4500000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="previousYearRevenue">Previous Year's Revenue (₹) <span class="required-star">*</span></label>
+                            <input type="number" id="previousYearRevenue" min="0" step="1" placeholder="e.g., 3800000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="monthlyRevenue">Monthly Revenue (₹) (Optional)</label>
+                            <input type="number" id="monthlyRevenue" min="0" step="1" placeholder="Optional average monthly revenue">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="netProfit">Net Profit (₹) <span class="required-star">*</span></label>
+                            <input type="number" id="netProfit" step="1" placeholder="Can be negative if net loss" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="operatingProfit">Operating Profit / EBIT (₹) <span class="required-star">*</span></label>
+                            <input type="number" id="operatingProfit" step="1" placeholder="Operating profit before interest/tax" required>
+                        </div>
+                    </div>
+
+                    <!-- 2. ASSETS & LIABILITIES -->
+                    <div class="form-section-header">
+                        <p>Section 2</p>
+                        <h3>Assets &amp; Liabilities</h3>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="currentAssets">Current Assets (₹) <span class="required-star">*</span></label>
+                            <input type="number" id="currentAssets" min="0" step="1" placeholder="Cash, receivables, inventory" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="totalAssets">Total Assets (₹) <span class="required-star">*</span></label>
+                            <input type="number" id="totalAssets" min="1" step="1" placeholder="Must be >= Current Assets" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="currentLiabilities">Current Liabilities (₹) <span class="required-star">*</span></label>
+                            <input type="number" id="currentLiabilities" min="0" step="1" placeholder="Short-term payables &amp; obligations" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="totalLiabilities">Total Liabilities (₹) <span class="required-star">*</span></label>
+                            <input type="number" id="totalLiabilities" min="0" step="1" placeholder="Must be >= Current Liabilities" required>
+                        </div>
+                    </div>
+
+                    <!-- 3. DEBT & CASH FLOW -->
+                    <div class="form-section-header">
+                        <p>Section 3</p>
+                        <h3>Debt Obligations &amp; Cash Flow</h3>
+                    </div>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label for="existingLoansCount">Existing Loans Count</label>
+                            <input type="number" id="existingLoansCount" min="0" step="1" placeholder="e.g., 2">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="outstandingDebt">Outstanding Debt (₹) <span class="required-star">*</span></label>
+                            <input type="number" id="outstandingDebt" min="0" step="1" placeholder="Must be <= Total Liabilities" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="annualDebtRepayment">Annual Debt Repayment (₹) <span class="required-star">*</span></label>
+                            <input type="number" id="annualDebtRepayment" min="0" step="1" placeholder="Total annual principal + interest" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="operatingCashFlow">Operating Cash Flow (₹) <span class="required-star">*</span></label>
+                            <input type="number" id="operatingCashFlow" step="1" placeholder="Annual cash from operations" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="monthlyCashFlow">Monthly Cash Flow (₹) (Optional)</label>
+                            <input type="number" id="monthlyCashFlow" step="1" placeholder="Optional monthly net cash flow">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="requestedLoanAmount">Requested Loan Amount (₹) (Optional)</label>
+                            <input type="number" id="requestedLoanAmount" min="0" step="1" placeholder="Optional target credit line">
+                        </div>
+                    </div>
+
+                    <!-- 4. CREDIT HISTORY & BUSINESS PROFILE -->
+                    <div class="form-section-header">
+                        <p>Section 4</p>
+                        <h3>Credit History &amp; Operational Profile</h3>
+                    </div>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label for="repaymentHistory">Repayment History <span class="required-star">*</span></label>
+                            <select id="repaymentHistory" required>
+                                <option value="">Select repayment status</option>
+                                <option value="on-time">Always On Time</option>
+                                <option value="mostly-on-time">Mostly On Time</option>
+                                <option value="delayed">Some Delays</option>
+                                <option value="default">Prior Default</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="delayedPaymentsCount">Delayed Payments (Last 12m)</label>
+                            <input type="number" id="delayedPaymentsCount" min="0" step="1" placeholder="e.g., 0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="creditHistoryStatus">Credit History Standing <span class="required-star">*</span></label>
+                            <select id="creditHistoryStatus" required>
+                                <option value="">Select standing</option>
+                                <option value="excellent">Excellent</option>
+                                <option value="good">Good</option>
+                                <option value="average">Average</option>
+                                <option value="poor">Poor</option>
+                                <option value="none">No Credit History</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="businessAgeYears">Business Age (Years) <span class="required-star">*</span></label>
+                            <input type="number" id="businessAgeYears" min="0" step="0.5" placeholder="e.g., 6" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="industry">Industry <span class="required-star">*</span></label>
+                            <select id="industry" required>
+                                <option value="">Select industry</option>
+                                <option value="Manufacturing">Manufacturing</option>
+                                <option value="Textiles">Textiles</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Retail">Retail</option>
+                                <option value="Services">Services</option>
+                                <option value="Trading">Trading</option>
+                                <option value="IT & Software">IT &amp; Software</option>
+                                <option value="Agriculture">Agriculture</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="employeeCount">Employee Count <span class="required-star">*</span></label>
+                            <input type="number" id="employeeCount" min="1" step="1" placeholder="e.g., 20" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="existingCreditObligations">Existing Credit Obligations Notes (Optional)</label>
+                            <input type="text" id="existingCreditObligations" placeholder="e.g., Term loan with SBI, working capital overdraft">
+                        </div>
+                    </div>
+
+                    <div class="assessment-actions">
+                        <a href="msme-dashboard.html" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary" id="submitAssessmentBtn">
+                            Submit &amp; Calculate Credit Score
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <footer class="page-footer">
+                <p>MSME Credit Scoring Platform · Explainable Scoring Prototype</p>
+                <p>Missing optional disclosures are never silently treated as zero to inflate scores.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module" src="../js/credit-assessment.js"></script>
+</body>
+</html>

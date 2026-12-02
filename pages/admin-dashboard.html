@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Console | MSME Credit Scoring Platform</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="appSidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="header-title-wrap">
+                        <p class="breadcrumb">Dashboard / Admin Console</p>
+                        <h1>Platform Administration</h1>
+                        <p class="header-subtitle">Server-authorized platform oversight, user roles, and assessment monitoring</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <div class="user-profile">
+                        <div class="profile-circle" id="headerUserAvatar">A</div>
+                        <div class="user-profile-meta">
+                            <strong id="headerUserName">Admin</strong>
+                            <span id="headerUserRole">admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="form-alert" id="adminAlert" role="alert"></div>
+
+            <div id="adminLoading" class="loading-state">
+                <span class="spinner"></span>
+                <span>Verifying administrator permissions and loading platform statistics...</span>
+            </div>
+
+            <div id="adminContent" class="hidden">
+                <!-- ADMIN KPIs -->
+                <section class="dashboard-cards">
+                    <div class="dashboard-card">
+                        <p class="card-label">Registered Users</p>
+                        <h2 id="adminTotalUsers">0</h2>
+                        <span class="card-meta neutral">Firestore users collection</span>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <p class="card-label">Registered Businesses</p>
+                        <h2 id="adminTotalBusinesses">0</h2>
+                        <span class="card-meta neutral">MSME business profiles</span>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <p class="card-label">Total Assessments</p>
+                        <h2 id="adminTotalAssessments">0</h2>
+                        <span class="card-meta neutral">Completed credit evaluations</span>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <p class="card-label">Platform Average Score</p>
+                        <h2 id="adminAvgScore">—</h2>
+                        <span class="card-meta neutral">300–900 scale</span>
+                    </div>
+                </section>
+
+                <section class="dashboard-grid">
+                    <div class="dashboard-panel">
+                        <div class="panel-header">
+                            <div>
+                                <p class="panel-eyebrow">RISK ANALYTICS</p>
+                                <h2>Platform Risk Distribution</h2>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="adminRiskChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-panel">
+                        <div class="panel-header">
+                            <div>
+                                <p class="panel-eyebrow">AUDIT STREAM</p>
+                                <h2>Recent Platform Activity</h2>
+                            </div>
+                        </div>
+                        <div id="adminActivityList" class="notification-list"></div>
+                    </div>
+                </section>
+
+                <!-- USER MANAGEMENT -->
+                <section class="dashboard-panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-eyebrow">ACCESS CONTROL</p>
+                            <h2>User Management</h2>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Business</th>
+                                    <th>Assessments</th>
+                                    <th>Role</th>
+                                    <th>Joined</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminUsersBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ASSESSMENT MONITORING -->
+                <section class="dashboard-panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-eyebrow">MONITORING</p>
+                            <h2>All Credit Assessments</h2>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Assessment ID</th>
+                                    <th>Business</th>
+                                    <th>Score</th>
+                                    <th>Risk Category</th>
+                                    <th>ML Risk</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminAssessmentsBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="page-footer">
+                <p>MSME Credit Scoring Platform · Protected Admin Console</p>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module" src="../js/admin-dashboard.js"></script>
+</body>
+</html>

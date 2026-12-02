@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | MSME Credit Scoring Platform</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="appSidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="header-title-wrap">
+                        <p class="breadcrumb">Dashboard / Settings</p>
+                        <h1>Account Settings</h1>
+                        <p class="header-subtitle">Manage your user profile, notification preferences, and security</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <a href="notifications.html" class="header-bell" aria-label="Notifications">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="bell-dot" id="headerBellDot"></span>
+                    </a>
+                    <div class="user-profile">
+                        <div class="profile-circle" id="headerUserAvatar">M</div>
+                        <div class="user-profile-meta">
+                            <strong id="headerUserName">Loading...</strong>
+                            <span id="headerUserRole">msme</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="form-alert" id="settingsAlert" role="alert"></div>
+
+            <section class="dashboard-grid">
+                <div class="dashboard-panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-eyebrow">PROFILE &amp; PREFERENCES</p>
+                            <h2>User Account Information</h2>
+                        </div>
+                    </div>
+
+                    <form id="settingsForm" novalidate>
+                        <div class="form-group">
+                            <label for="settingsEmail">Registered Email</label>
+                            <input type="email" id="settingsEmail" disabled>
+                            <span class="field-hint">Email address is managed by Firebase Authentication.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settingsRole">Assigned Role</label>
+                            <input type="text" id="settingsRole" disabled>
+                            <span class="field-hint">Roles are server-controlled and cannot be elevated from the frontend.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settingsFullName">Full Name <span class="required-star">*</span></label>
+                            <input type="text" id="settingsFullName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settingsPhone">Phone Number</label>
+                            <input type="tel" id="settingsPhone">
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500;">
+                                <input type="checkbox" id="prefScoreAlerts" style="width:auto;">
+                                Receive credit score change notifications
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500;">
+                                <input type="checkbox" id="prefEmailAlerts" style="width:auto;">
+                                Receive assessment &amp; recommendation alerts
+                            </label>
+                        </div>
+
+                        <div class="profile-actions">
+                            <button type="submit" class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="dashboard-panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-eyebrow">SECURITY &amp; SYSTEM</p>
+                            <h2>Password &amp; Platform Status</h2>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <div class="action-card" style="cursor:default;">
+                            <div>
+                                <strong>Reset Password via Email</strong>
+                                <span>Send a Firebase password reset link to your registered email address</span>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm" id="sendResetBtn">Send Link</button>
+                        </div>
+
+                        <div class="action-card" style="cursor:default;">
+                            <div>
+                                <strong>Backend REST API Status</strong>
+                                <span id="backendStatusText">Checking connection...</span>
+                            </div>
+                            <span class="badge badge-neutral" id="backendStatusBadge">Checking</span>
+                        </div>
+
+                        <div class="action-card" style="cursor:default;">
+                            <div>
+                                <strong>Python ML Risk Service Status</strong>
+                                <span id="mlHealthText">Checking connection...</span>
+                            </div>
+                            <span class="badge badge-neutral" id="mlHealthBadge">Checking</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <p>MSME Credit Scoring Platform · Account &amp; System Preferences</p>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module" src="../js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: msme-credit-ml-service
+    runtime: python
+    rootDir: ml-service
+    buildCommand: pip install -r requirements.txt && python -m src.train
+    startCommand: uvicorn src.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+
+  - type: web
+    name: msme-credit-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FIREBASE_PROJECT_ID
+        value: msme-credit-platform
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: ML_SERVICE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://msme-credit-platform.web.app,https://msme-credit-platform.firebaseapp.com

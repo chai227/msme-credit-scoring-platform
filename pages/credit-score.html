@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Score | MSME Credit Scoring Platform</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="appSidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="header-title-wrap">
+                        <p class="breadcrumb">Dashboard / Credit Score</p>
+                        <h1>Credit Score Breakdown</h1>
+                        <p class="header-subtitle">Explainable 300–900 weighted score &amp; separate ML default-risk prediction</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <a href="notifications.html" class="header-bell" aria-label="Notifications">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="bell-dot" id="headerBellDot"></span>
+                    </a>
+                    <div class="user-profile">
+                        <div class="profile-circle" id="headerUserAvatar">M</div>
+                        <div class="user-profile-meta">
+                            <strong id="headerUserName">Loading...</strong>
+                            <span id="headerUserRole">msme</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="form-alert" id="scoreAlert" role="alert"></div>
+
+            <div id="scoreLoading" class="loading-state">
+                <span class="spinner"></span>
+                <span>Loading your credit score breakdown...</span>
+            </div>
+
+            <section id="scoreEmptyState" class="empty-state hidden">
+                <h3>No credit assessment available yet.</h3>
+                <p>Submit your business financials to generate your explainable credit score and risk classification.</p>
+                <a href="credit-assessment.html" class="btn btn-primary">Complete First Assessment</a>
+            </section>
+
+            <div id="scoreContent" class="hidden">
+                <section class="page-intro">
+                    <div>
+                        <h2 id="scoreEntityHeading">Credit Assessment Report</h2>
+                        <p id="methodologyNotice">
+                            Project-specific weighted demonstration methodology (300–900), not an officially validated credit bureau score.
+                        </p>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <a href="credit-assessment.html" class="btn btn-primary btn-sm">New Assessment</a>
+                        <button type="button" class="refresh-button" id="refreshScoreBtn">↻ Reload</button>
+                    </div>
+                </section>
+
+                <!-- SCORE GAUGE + SUMMARY -->
+                <section class="score-grid">
+                    <div class="card score-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Rule-Based Credit Score</h3>
+                                <p>Weighted financial ratio methodology</p>
+                            </div>
+                            <span class="status-pill" id="modelVersionPill">rule-engine</span>
+                        </div>
+
+                        <div class="score-gauge">
+                            <svg viewBox="0 0 240 150" class="gauge-svg" role="img" aria-label="Credit score gauge">
+                                <path class="gauge-track" d="M 25 125 A 95 95 0 0 1 215 125"/>
+                                <path class="gauge-progress" id="gaugeProgress" d="M 25 125 A 95 95 0 0 1 215 125"/>
+                            </svg>
+                            <div class="score-number">
+                                <strong id="creditScoreValue">—</strong>
+                                <span>out of 900</span>
+                            </div>
+                        </div>
+
+                        <div class="score-status">
+                            <span class="status-dot" id="scoreStatusDot"></span>
+                            <strong id="scoreBandLabel">—</strong>
+                        </div>
+                        <p class="score-description" id="scoreDescription"></p>
+
+                        <div class="score-range">
+                            <span>300 — High Risk</span>
+                            <span>600 — Moderate</span>
+                            <span>750–900 — Low Risk</span>
+                        </div>
+                    </div>
+
+                    <div class="card summary-card">
+                        <h3>Financial Indicators Summary</h3>
+                        <p class="card-subtitle">Calculated from your submitted balance sheet and income statement</p>
+
+                        <div class="summary-item">
+                            <div class="summary-icon purple">CR</div>
+                            <div class="summary-text">
+                                <span>Current Ratio (Liquidity)</span>
+                                <strong id="indCurrentRatio">—</strong>
+                            </div>
+                        </div>
+
+                        <div class="summary-item">
+                            <div class="summary-icon blue">D/A</div>
+                            <div class="summary-text">
+                                <span>Debt-to-Asset Ratio</span>
+                                <strong id="indDebtToAsset">—</strong>
+                            </div>
+                        </div>
+
+                        <div class="summary-item">
+                            <div class="summary-icon orange">D/E</div>
+                            <div class="summary-text">
+                                <span>Debt-to-Equity Ratio</span>
+                                <strong id="indDebtToEquity">—</strong>
+                            </div>
+                        </div>
+
+                        <div class="summary-item">
+                            <div class="summary-icon green">NP</div>
+                            <div class="summary-text">
+                                <span>Net Profit Margin</span>
+                                <strong id="indNetMargin">—</strong>
+                            </div>
+                        </div>
+
+                        <div class="summary-item">
+                            <div class="summary-icon blue">YoY</div>
+                            <div class="summary-text">
+                                <span>Revenue Growth</span>
+                                <strong id="indRevGrowth">—</strong>
+                            </div>
+                        </div>
+
+                        <div class="summary-item">
+                            <div class="summary-icon purple">CF</div>
+                            <div class="summary-text">
+                                <span>Debt Service Coverage (OCF / Repayment)</span>
+                                <strong id="indDscr">—</strong>
+                            </div>
+                        </div>
+
+                        <div class="summary-footer">
+                            <span>Assessment ID: <strong id="assessmentIdLabel">—</strong></span>
+                            <span>Assessed: <strong id="lastUpdatedLabel">—</strong></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEPARATE ML DEFAULT RISK PREDICTION -->
+                <section class="dashboard-panel ml-card">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-eyebrow">MACHINE LEARNING RISK PREDICTION (SEPARATE OUTPUT)</p>
+                            <h2>Scikit-Learn Default Risk Classification</h2>
+                        </div>
+                        <span class="badge badge-info" id="mlStatusBadge">Checking ML...</span>
+                    </div>
+                    <p id="mlNoticeText" style="font-size:13px;color:#5b6472;">
+                        The ML model estimates default probability independently from the 300–900 rule-based credit score.
+                    </p>
+                    <div class="ml-metrics-row" id="mlMetricsRow">
+                        <div class="ml-metric-box">
+                            <span>Predicted Default Probability</span>
+                            <strong id="mlProbValue">—</strong>
+                        </div>
+                        <div class="ml-metric-box">
+                            <span>ML Risk Classification</span>
+                            <strong id="mlRiskClass">—</strong>
+                        </div>
+                        <div class="ml-metric-box">
+                            <span>Model &amp; Version</span>
+                            <strong id="mlModelName">—</strong>
+                        </div>
+                    </div>
+                    <div id="mlDriversWrap" style="margin-top:14px;"></div>
+                </section>
+
+                <!-- WEIGHTED FACTOR CONTRIBUTIONS -->
+                <section class="section-block">
+                    <div class="dashboard-section-heading">
+                        <h2>Weighted Factor Contributions</h2>
+                        <p>Exact point contribution and health signal for each scoring dimension.</p>
+                    </div>
+                    <div class="factor-grid" id="factorGrid"></div>
+                    <p class="disclaimer">
+                        Demonstration Methodology Disclaimer: Weights are configurable in backend scoringConfig.js and represent an academic prototype, not a regulated credit bureau score.
+                    </p>
+                </section>
+
+                <!-- POSITIVE & NEGATIVE INDICATORS -->
+                <section class="dashboard-grid">
+                    <div class="dashboard-panel">
+                        <div class="panel-header">
+                            <div>
+                                <p class="panel-eyebrow">STRENGTHS</p>
+                                <h2>Positive Financial Indicators</h2>
+                            </div>
+                        </div>
+                        <div id="positiveIndicatorsList" class="quick-actions"></div>
+                    </div>
+
+                    <div class="dashboard-panel">
+                        <div class="panel-header">
+                            <div>
+                                <p class="panel-eyebrow">RISK FACTORS</p>
+                                <h2>Negative / Watchlist Indicators</h2>
+                            </div>
+                        </div>
+                        <div id="negativeIndicatorsList" class="quick-actions"></div>
+                    </div>
+                </section>
+
+                <!-- RECOMMENDATIONS -->
+                <section class="section-block">
+                    <div class="dashboard-section-heading">
+                        <h2>Actionable Improvement Recommendations</h2>
+                        <p>Generated directly from your submitted financial ratios.</p>
+                    </div>
+                    <div class="card tips-card" id="scoreRecommendationsList"></div>
+                </section>
+            </div>
+
+            <footer class="page-footer">
+                <p>MSME Credit Scoring Platform · Explainable Scoring Prototype</p>
+                <p>Rule-based scores (300–900) and ML probabilities are separate analytical outputs.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module" src="../js/credit-score.js"></script>
+</body>
+</html>

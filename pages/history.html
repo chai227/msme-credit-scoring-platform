@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment History | MSME Credit Scoring Platform</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="appSidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="header-title-wrap">
+                        <p class="breadcrumb">Dashboard / Assessment History</p>
+                        <h1>Assessment History</h1>
+                        <p class="header-subtitle">Review past credit assessments, inspect breakdowns, and compare scores over time</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <a href="notifications.html" class="header-bell" aria-label="Notifications">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="bell-dot" id="headerBellDot"></span>
+                    </a>
+                    <div class="user-profile">
+                        <div class="profile-circle" id="headerUserAvatar">M</div>
+                        <div class="user-profile-meta">
+                            <strong id="headerUserName">Loading...</strong>
+                            <span id="headerUserRole">msme</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="form-alert" id="historyAlert" role="alert"></div>
+
+            <div id="historyLoading" class="loading-state">
+                <span class="spinner"></span>
+                <span>Loading historical assessments...</span>
+            </div>
+
+            <section id="historyEmpty" class="empty-state hidden">
+                <h3>No credit assessment available yet.</h3>
+                <p>Submit your first assessment to start tracking credit score history and trends.</p>
+                <a href="credit-assessment.html" class="btn btn-primary">Complete First Assessment</a>
+            </section>
+
+            <div id="historyContent" class="hidden">
+                <!-- COMPARE TOOL -->
+                <section class="dashboard-panel" id="comparePanel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-eyebrow">COMPARISON</p>
+                            <h2>Compare Historical Assessments</h2>
+                        </div>
+                    </div>
+                    <div class="filter-controls" style="margin-bottom:14px;">
+                        <select id="compareLeft" aria-label="Baseline assessment"></select>
+                        <span style="font-size:13px;color:#687386;">vs</span>
+                        <select id="compareRight" aria-label="Target assessment"></select>
+                        <button type="button" class="btn btn-primary btn-sm" id="runCompareBtn">Compare</button>
+                    </div>
+                    <div id="compareResult" class="financial-grid hidden"></div>
+                </section>
+
+                <!-- HISTORY TABLE -->
+                <section class="dashboard-panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-eyebrow">ASSESSMENT LOG</p>
+                            <h2>Past Assessments</h2>
+                        </div>
+                        <a href="credit-assessment.html" class="btn btn-primary btn-sm">+ New Assessment</a>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Assessment ID</th>
+                                    <th>Date</th>
+                                    <th>Business Name</th>
+                                    <th>Credit Score</th>
+                                    <th>Risk Category</th>
+                                    <th>ML Risk</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- DETAIL MODAL -->
+            <div class="modal-backdrop" id="detailModal">
+                <div class="modal-card">
+                    <div class="modal-header">
+                        <h2 id="modalTitle" style="font-size:18px;">Assessment Details</h2>
+                        <button type="button" class="btn btn-secondary btn-sm" id="closeModalBtn">Close</button>
+                    </div>
+                    <div id="modalBody"></div>
+                </div>
+            </div>
+
+            <footer class="page-footer">
+                <p>MSME Credit Scoring Platform · Assessment Archive</p>
+                <p>All historical assessments are retrieved directly from Firestore via authenticated APIs.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module" src="../js/history.js"></script>
+</body>
+</html>

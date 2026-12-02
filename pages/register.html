@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | MSME Credit Scoring Platform</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <div class="login-page">
+        <div class="login-container">
+            <div class="login-logo">
+                <span class="logo-mark">M</span>
+                <span>MSME Credit</span>
+            </div>
+
+            <h1>Create Account</h1>
+            <p class="login-subtitle">
+                Register to manage your business profile and credit assessments.
+            </p>
+
+            <div class="form-alert" id="registerAlert" role="alert"></div>
+
+            <form id="registerForm" novalidate>
+                <div class="form-group">
+                    <label for="name">Full Name <span class="required-star">*</span></label>
+                    <input type="text" id="name" placeholder="Enter your full name" autocomplete="name" required>
+                    <span class="field-error" id="nameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required-star">*</span></label>
+                    <input type="email" id="email" placeholder="you@company.com" autocomplete="email" required>
+                    <span class="field-error" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number <span class="required-star">*</span></label>
+                    <input type="tel" id="phone" placeholder="+91 9876543210" autocomplete="tel" required>
+                    <span class="field-error" id="phoneError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Account Type <span class="required-star">*</span></label>
+                    <select id="role" required>
+                        <option value="">Select account type</option>
+                        <option value="msme">MSME Business Owner</option>
+                        <option value="lender">Lender / Credit Analyst</option>
+                    </select>
+                    <span class="field-error" id="roleError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password <span class="required-star">*</span></label>
+                    <input type="password" id="password" placeholder="Minimum 8 characters (letters & numbers)" autocomplete="new-password" required>
+                    <span class="field-error" id="passwordError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password <span class="required-star">*</span></label>
+                    <input type="password" id="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password" required>
+                    <span class="field-error" id="confirmError"></span>
+                </div>
+
+                <button type="submit" class="login-submit" id="registerSubmitBtn">
+                    Create Account
+                </button>
+            </form>
+
+            <p class="register-text">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+            <a href="../index.html" class="back-home">← Back to Home</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import {
+            createUserWithEmailAndPassword,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+        import { doc, setDoc } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+        import { auth, db } from "../script.js";
+        import { api } from "../js/api.js";
+
+        const form = document.getElementById("registerForm");
+        const alertBox = document.getElementById("registerAlert");
+        const submitBtn = document.getElementById("registerSubmitBtn");
+
+        function showAlert(msg, type = "error") {
+            alertBox.textContent = msg;
+            alertBox.className = `form-alert show ${type}`;
+        }
+
+        function setFieldError(inputId, errId, msg) {
+            const input = document.getElementById(inputId);
+            const err = document.getElementById(errId);
+            if (msg) {
+                input.classList.add("input-invalid");
+                err.textContent = msg;
+            } else {
+                input.classList.remove("input-invalid");
+                err.textContent = "";
+            }
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            alertBox.className = "form-alert";
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const role = document.getElementById("role").value;
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            let valid = true;
+            setFieldError("name", "nameError", name.length < 2 ? "Enter your full name (min 2 chars)." : "");
+            if (name.length < 2) valid = false;
+
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            setFieldError("email", "emailError", emailOk ? "" : "Enter a valid email address.");
+            if (!emailOk) valid = false;
+
+            const phoneOk = /^[+\d\s()-]{7,20}$/.test(phone);
+            setFieldError("phone", "phoneError", phoneOk ? "" : "Enter a valid phone number.");
+            if (!phoneOk) valid = false;
+
+            const roleOk = role === "msme" || role === "lender";
+            setFieldError("role", "roleError", roleOk ? "" : "Please select an account type.");
+            if (!roleOk) valid = false;
+
+            const passStrong = password.length >= 8 && /[A-Za-z]/.test(password) && /\d/.test(password);
+            setFieldError(
+                "password",
+                "passwordError",
+                passStrong ? "" : "Password must be 8+ characters with letters and numbers."
+            );
+            if (!passStrong) valid = false;
+
+            const matchOk = password === confirmPassword;
+            setFieldError("confirmPassword", "confirmError", matchOk ? "" : "Passwords do not match.");
+            if (!matchOk) valid = false;
+
+            if (!valid) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Creating account...";
+
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                const user = cred.user;
+                await updateProfile(user, { displayName: name });
+
+                // Write profile directly to Firestore client-side (guarded by firestore.rules)
+                try {
+                    await setDoc(doc(db, "users", user.uid), {
+                        uid: user.uid,
+                        fullName: name,
+                        email,
+                        phone,
+                        role,
+                        createdAt: new Date().toISOString()
+                    });
+                } catch (fsErr) {
+                    console.warn("Client Firestore profile write skipped:", fsErr.message);
+                }
+
+                // Register profile & welcome notification on verified backend
+                try {
+                    await api.post("/auth/register-profile", { fullName: name, phone, role });
+                } catch (apiErr) {
+                    console.warn("Backend profile sync warning:", apiErr.message);
+                }
+
+                showAlert("Account created! Redirecting to dashboard...", "success");
+                window.location.href = "msme-dashboard.html";
+            } catch (error) {
+                const msg =
+                    error.code === "auth/email-already-in-use"
+                        ? "This email is already registered. Please log in instead."
+                        : error.code === "auth/weak-password"
+                        ? "Password is too weak. Use at least 8 characters with letters and numbers."
+                        : error.message;
+                showAlert(msg, "error");
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Create Account";
+            }
+        });
+    </script>
+</body>
+</html>

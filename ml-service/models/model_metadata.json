@@ -1,0 +1,104 @@
+{
+  "model_name": "LogisticRegression",
+  "model_version": "ml-demo-v1.0.0",
+  "trained_at": "2026-12-02T08:23:50.398369+00:00",
+  "dataset_path": "msme_credit_synthetic_demo.csv",
+  "dataset_rows": 2500,
+  "train_rows": 2000,
+  "test_rows": 500,
+  "positive_default_rate": 0.1108,
+  "calibration_method": "sigmoid (Platt scaling via 3-fold CV on training split)",
+  "dataset_notice": "Trained and evaluated on synthetic MSME demonstration data (seed=42), not real borrower credit bureau records.",
+  "selected_model_metrics": {
+    "accuracy": 0.922,
+    "precision": 0.8333,
+    "recall": 0.3636,
+    "f1_score": 0.5063,
+    "roc_auc": 0.9359,
+    "brier_score": 0.0571,
+    "confusion_matrix": [
+      [
+        441,
+        4
+      ],
+      [
+        35,
+        20
+      ]
+    ]
+  },
+  "all_models_comparison": {
+    "LogisticRegression": {
+      "accuracy": 0.922,
+      "precision": 0.8333,
+      "recall": 0.3636,
+      "f1_score": 0.5063,
+      "roc_auc": 0.9359,
+      "brier_score": 0.0571,
+      "confusion_matrix": [
+        [
+          441,
+          4
+        ],
+        [
+          35,
+          20
+        ]
+      ]
+    },
+    "DecisionTree": {
+      "accuracy": 0.908,
+      "precision": 0.7647,
+      "recall": 0.2364,
+      "f1_score": 0.3611,
+      "roc_auc": 0.8899,
+      "brier_score": 0.0668,
+      "confusion_matrix": [
+        [
+          441,
+          4
+        ],
+        [
+          42,
+          13
+        ]
+      ]
+    },
+    "RandomForest": {
+      "accuracy": 0.92,
+      "precision": 0.7419,
+      "recall": 0.4182,
+      "f1_score": 0.5349,
+      "roc_auc": 0.9298,
+      "brier_score": 0.0586,
+      "confusion_matrix": [
+        [
+          437,
+          8
+        ],
+        [
+          32,
+          23
+        ]
+      ]
+    },
+    "GradientBoosting": {
+      "accuracy": 0.926,
+      "precision": 0.8,
+      "recall": 0.4364,
+      "f1_score": 0.5647,
+      "roc_auc": 0.9337,
+      "brier_score": 0.0565,
+      "confusion_matrix": [
+        [
+          439,
+          6
+        ],
+        [
+          31,
+          24
+        ]
+      ]
+    }
+  }
+}

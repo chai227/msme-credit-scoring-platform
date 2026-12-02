@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSME Credit Scoring Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="landing-header">
+        <nav class="landing-nav">
+            <a href="#home" class="logo">
+                <span class="logo-mark">M</span>
+                <span>MSME Credit</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="pages/login.html" class="btn login-btn" id="landingLoginBtn">Login</a>
+                <a href="pages/register.html" class="btn signup-btn" id="landingSignupBtn">Get Started</a>
+                <button type="button" class="landing-menu-toggle" id="landingMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+        </nav>
+
+        <div class="mobile-landing-drawer" id="mobileLandingDrawer">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About</a>
+            <a href="pages/login.html" id="mobileLoginLink">Login</a>
+            <a href="pages/register.html" id="mobileSignupLink">Get Started</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="small-title">AI-POWERED MSME FINANCE</p>
+            <h1>
+                Smarter Credit Decisions
+                <span>for MSMEs</span>
+            </h1>
+            <p>
+                Evaluate business creditworthiness using explainable financial ratios,
+                machine learning risk prediction, and interactive analytics to make faster,
+                smarter, and more informed financial decisions.
+            </p>
+            <div class="hero-buttons">
+                <a href="pages/register.html" class="btn primary-btn" id="heroPrimaryBtn">
+                    Get Started
+                </a>
+                <a href="#features" class="btn secondary-btn">
+                    Explore Platform
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-score-card">
+                <div class="sample-label">
+                    <span>Credit Score</span>
+                    <span class="sample-pill">Sample Preview</span>
+                </div>
+                <h2>742</h2>
+                <span class="score-total">/ 900</span>
+                <div class="hero-score-status">Moderate Risk</div>
+                <div class="score-bar">
+                    <div></div>
+                </div>
+                <p class="score-info">
+                    Illustrative preview of the 300–900 weighted scoring scale. Sign in to assess your actual business financials.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features">
+        <div class="landing-section-heading">
+            <p>POWERFUL FEATURES</p>
+            <h2>Everything you need for smarter credit decisions</h2>
+        </div>
+
+        <div class="feature-container">
+            <div class="feature-card">
+                <h3>Explainable Credit Scoring</h3>
+                <p>Analyze liquidity, leverage, profitability, cash flow, and repayment history on a transparent 300–900 scale.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>ML Risk Prediction</h3>
+                <p>Dedicated Scikit-learn classification pipeline estimating default risk probability separately from the rule-based score.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Data Analytics</h3>
+                <p>Understand revenue, profit, debt, cash flow, and score trends through responsive interactive charts.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Personalized Insights</h3>
+                <p>Receive actionable recommendations directly linked to your actual financial indicators and ratios.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Assessment History</h3>
+                <p>Track historical credit evaluations, inspect breakdowns, and compare score changes over time.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Secure Role-Based Access</h3>
+                <p>Protected by Firebase Authentication, server-side token verification, and Firestore security rules.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="landing-section-heading">
+            <p>HOW IT WORKS</p>
+            <h2>From business data to intelligent decisions</h2>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Enter Business Data</h3>
+                <p>Register your account and complete your MSME business profile.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>Submit Financials</h3>
+                <p>Provide revenue, profit, assets, liabilities, debt, and cash flow records.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Score &amp; ML Risk</h3>
+                <p>View your weighted 300–900 credit score alongside ML default-risk analysis.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">04</div>
+                <h3>Monitor &amp; Improve</h3>
+                <p>Track trends over time and act on tailored financial recommendations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+        <div class="about-content">
+            <p>ABOUT THE PLATFORM</p>
+            <h2>Making MSME credit assessment smarter and more accessible</h2>
+            <p>
+                The MSME Credit Scoring Platform combines explainable financial ratio analysis,
+                machine learning risk modeling, and real-time analytics to support credit evaluation,
+                risk monitoring, and informed financial planning for micro, small, and medium enterprises.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="footer-content">
+            <div>
+                <h3>MSME Credit Scoring Platform</h3>
+                <p>Explainable credit intelligence &amp; ML risk analytics for MSMEs.</p>
+            </div>
+            <p>© 2026 MSME Credit Scoring Platform · Academic Major Project</p>
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+    <script type="module">
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+
+        const toggleBtn = document.getElementById("landingMenuToggle");
+        const drawer = document.getElementById("mobileLandingDrawer");
+        if (toggleBtn && drawer) {
+            toggleBtn.addEventListener("click", () => {
+                const isOpen = drawer.classList.toggle("open");
+                toggleBtn.setAttribute("aria-expanded", String(isOpen));
+            });
+            drawer.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", () => {
+                    drawer.classList.remove("open");
+                    toggleBtn.setAttribute("aria-expanded", "false");
+                });
+            });
+        }
+
+        // Update nav CTAs if already signed in
+        if (window.auth) {
+            onAuthStateChanged(window.auth, (user) => {
+                if (user) {
+                    const loginBtn = document.getElementById("landingLoginBtn");
+                    const signupBtn = document.getElementById("landingSignupBtn");
+                    const heroBtn = document.getElementById("heroPrimaryBtn");
+                    const mLogin = document.getElementById("mobileLoginLink");
+                    const mSignup = document.getElementById("mobileSignupLink");
+                    if (loginBtn) loginBtn.style.display = "none";
+                    if (signupBtn) {
+                        signupBtn.href = "pages/msme-dashboard.html";
+                        signupBtn.textContent = "Go to Dashboard";
+                    }
+                    if (heroBtn) {
+                        heroBtn.href = "pages/msme-dashboard.html";
+                        heroBtn.textContent = "Open Dashboard";
+                    }
+                    if (mLogin) mLogin.style.display = "none";
+                    if (mSignup) {
+                        mSignup.href = "pages/msme-dashboard.html";
+                        mSignup.textContent = "Go to Dashboard";
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
